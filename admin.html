@@ -1209,6 +1209,16 @@
         return '<!DOCTYPE html>\n' + clone.outerHTML;
       }
 
+      async function getShaOnly(token, config) {
+        const url = `https://api.github.com/repos/${config.owner}/${config.repo}/contents/index.html?t=${Date.now()}`;
+        const res = await fetch(url, {
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error('Помилка отримання SHA (' + res.status + '). Перевірте токен, нік та назву репозиторію.');
+        const data = await res.json();
+        return data.sha;
+      }
+
       async function loadFromGitHub(token) {
         const config = getSavedConfig();
         if (!config) throw new Error('Не вказано нік або репозиторій.');
@@ -1244,7 +1254,7 @@
         state.textContent = 'Публікація...';
         try {
           const config = getSavedConfig();
-          if (!currentSha) await loadFromGitHub(token);
+          if (!currentSha) currentSha = await getShaOnly(token, config);
           const url = `https://api.github.com/repos/${config.owner}/${config.repo}/contents/index.html`;
           const res = await fetch(url, {
             method: 'PUT',
