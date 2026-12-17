@@ -1208,8 +1208,7 @@
         clone.querySelectorAll('[data-editable]').forEach(el => el.removeAttribute('data-editable'));
         clone.querySelectorAll('[data-editor-selected]').forEach(el => el.removeAttribute('data-editor-selected'));
         clone.querySelectorAll('[data-has-custom-link]').forEach(el => el.removeAttribute('data-has-custom-link'));
-        return '<!DOCTYPE html>
-' + clone.outerHTML;
+        return '<!DOCTYPE html>\n' + clone.outerHTML;
       }
 
       async function loadFromGitHub(token) {
