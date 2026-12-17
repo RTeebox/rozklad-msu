@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адмін-панель — Розклад занять (МДУ)</title>
+  <style>
+    :root {
+      --brand: #900020;
+      --brand-dark: #6b0018;
+      --brand-soft: #fdf2f4;
+      --brand-border: #f3c6cf;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #ffffff;
+      padding: 28px 20px 32px;
+      box-shadow: 0 4px 16px rgba(144, 0, 32, 0.22);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .univ-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+
+    .hero-contacts a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .hero-contacts a:hover {
+      text-decoration: underline;
+    }
+
+    .main {
+      padding: 24px 20px 48px;
+    }
+
+    .quick-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .quick-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .quick-btn:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    .quick-btn.highlight {
+      background: var(--brand-soft);
+      border-color: var(--brand-border);
+      color: var(--brand);
+    }
+
+    .quick-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .notices-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .notice-pill {
+      font-size: 12.5px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 5px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    a.notice-pill:hover {
+      border-color: #f59e0b;
+      background: #fef3c7;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .tab-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(144, 0, 32, 0.25);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+      flex: 1 1 260px;
+      max-width: 340px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(144, 0, 32, 0.1);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #edf2f7;
+      background: #f8fafc;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .item-row.has-link {
+      background: #ffffff;
+      border-color: var(--border);
+    }
+
+    .item-row.has-link:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .item-link {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      flex: 1;
+    }
+
+    .item-row.has-link:hover .item-link {
+      color: var(--brand);
+    }
+
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-pdf {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-wait {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .item-row.pending {
+      color: var(--muted);
+    }
+
+    .empty-search {
+      display: none;
+      text-align: center;
+      padding: 32px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    a.custom-inline-link {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+
+    a.custom-inline-link:hover {
+      text-decoration-style: solid;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 20px 16px 24px;
+      }
+      .main {
+        padding: 16px 14px 36px;
+      }
+      .tab-btn {
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+    }
+  </style>
+
+  <style id="editorStyles">
+    #editorToolbar {
+      display: block;
+      position: fixed; z-index: 99999; right: 16px; bottom: 16px;
+      width: min(460px, calc(100vw - 32px)); background: #fff;
+      border: 1px solid #d8dee8; border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(15,23,42,.18); padding: 12px;
+      color: #1e293b; font: 13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    }
+    #editorLoginButton {
+      position: fixed; z-index: 99998; right: 16px; bottom: 16px;
+      border: 0; border-radius: 9px; padding: 11px 15px;
+      background: #900020; color: #fff; font: 600 13px/1.2 inherit;
+      box-shadow: 0 5px 18px rgba(15,23,42,.22); cursor: pointer;
+    }
+    #editorLoginButton:hover { background: #6b0018; }
+    #editorLogout { background:#fff7ed; border-color:#fed7aa; color:#9a3412; }
+    .editor-toolbar-inner { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+    .editor-toolbar-inner strong { margin-right:auto; font-size:14px; }
+    #editorState { color:#64748b; font-size:12px; }
+    #editorToolbar button {
+      border:1px solid #cbd5e1; border-radius:7px; background:#f8fafc;
+      color:#1e293b; padding:7px 9px; font:600 12px inherit; cursor:pointer;
+    }
+    #editorToolbar button:hover:not(:disabled) { border-color:#900020; color:#900020; }
+    #editorToolbar button:disabled { opacity:.45; cursor:not-allowed; }
+    #editorToolbar button#editToggle { background:#900020; color:#fff; border-color:#900020; }
+    #editorToolbar button#editToggle:hover { background:#6b0018; color:#fff; }
+    #editorHelp { margin-top:8px; color:#64748b; font-size:12px; }
+
+    #linkPopover {
+      position: fixed; z-index: 100000; display: none;
+      align-items: center; gap: 6px;
+      background: #1e293b; color: #fff;
+      padding: 6px 10px; border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(15,23,42,.28);
+      font: 12px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    }
+    #linkPopover button {
+      background: #334155; color: #fff; border: 1px solid #475569;
+      border-radius: 5px; padding: 4px 8px; font: 600 11.5px inherit; cursor: pointer;
+    }
+    #linkPopover button:hover { background: #900020; border-color: #900020; }
+    #linkPopover .lp-url {
+      max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      color: #cbd5e1; font-size: 11px;
+    }
+
+    body.editor-active [data-editable="true"] {
+      outline: 1px dashed rgba(144, 0, 32, 0.55);
+      outline-offset: 2px;
+      cursor: text;
+    }
+    body.editor-active .tab-btn {
+      cursor: text;
+    }
+    body.editor-active a,
+    body.editor-active [data-has-custom-link="true"] {
+      outline: 1.5px dashed #d97706 !important;
+      outline-offset: 2px;
+    }
+    body.editor-active [data-editor-selected="true"] {
+      outline: 2px solid #900020 !important;
+      outline-offset: 2px;
+    }
+    @media print { #editorToolbar, #linkPopover, #editorLoginButton { display:none !important; } }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <span class="univ-badge">Мукачівський державний університет</span>
+          <h1>Розклад занять факультету економіки, управління та інженерії</h1>
+          <p class="hero-sub">Денна та заочна форми навчання • І семестр, 2026–2027 навчального року</p>
+        </div>
+        <div class="hero-contacts">
+          <a href="tel:+380313121532">📞 +38 (03131) 21532</a>
+          <a href="tel:+380313122470">📞 +38 (03131) 22470</a>
+          <a href="mailto:d_fmp@mail.msu.edu.ua">✉️ d_fmp@mail.msu.edu.ua</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <section class="quick-panel" aria-label="Загальні документи">
+        <div class="quick-title">Загальні графіки та важливі посилання (2026–2027 н.р.)</div>
+        <div class="quick-grid">
+          <a class="quick-btn" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/%D0%9F%D0%9C.pdf" target="_blank" rel="noopener">
+            <span class="quick-icon">📅</span>
+            <span>Графік навчального процесу (Денна форма)</span>
+          </a>
+          <a class="quick-btn" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/%D0%A4-1.pdf" target="_blank" rel="noopener">
+            <span class="quick-icon">🗓️</span>
+            <span>Графік навчального процесу (Заочна форма)</span>
+          </a>
+          <a class="quick-btn" href="http://economics.msu.edu.ua/wp-content/uploads/2026/01/%D1%80%D0%BE%D0%B7%D0%BA%D0%BB%D0%B0%D0%B4-%D0%B4%D0%B7%D0%B2%D1%96%D0%BD%D0%BA%D1%96%D0%B2-%D0%BF%D0%BE-%D0%B7%D0%BC%D1%96%D0%BD%D0%B0%D0%BC-25-26.pdf" target="_blank" rel="noopener">
+            <span class="quick-icon">🔔</span>
+            <span>Розклад дзвінків</span>
+          </a>
+          <a class="quick-btn" href="http://economics.msu.edu.ua/wp-content/uploads/2026/10/%D1%84%D0%B0%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D0%B5%D1%82-%D0%95%D0%A3%D0%86-%D0%86%D0%94%D0%95%D0%9D%D0%A2%D0%98%D0%A4%D0%86%D0%9A%D0%90%D0%A2%D0%9E%D0%A0%D0%98-2026-2027.pdf" target="_blank" rel="noopener">
+            <span class="quick-icon">🔑</span>
+            <span>Ідентифікатори та паролі для онлайн-занять</span>
+          </a>
+        </div>
+        <div class="notices-row">
+          <span class="notice-pill"><strong>Розподіл навчальних тижнів</strong> за варіантами на І семестр 2026–2027 н.р.</span>
+          <span class="notice-pill"><strong>Зміни до розкладу:</strong> ФБССФР, Е, М, ОО, ПОЕ • ПМ, СО(ПН), КТШВ, ПО(ТВЛП)</span>
+          <span class="notice-pill"><strong>Доставка пар</strong></span>
+        </div>
+      </section>
+
+      <div class="controls-bar">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="tab-schedule" role="tab" aria-selected="true">Розклад (30.11–04.12.2026)</button>
+          <button class="tab-btn" data-tab="tab-session" role="tab" aria-selected="false">Сесія (Заліки / Екзамени)</button>
+          <button class="tab-btn" data-tab="tab-intro" role="tab" aria-selected="false">Настановчі заняття</button>
+          <button class="tab-btn" data-tab="tab-attestation" role="tab" aria-selected="false">Атестація та борги (ДФН)</button>
+          <button class="tab-btn" data-tab="tab-extramural" role="tab" aria-selected="false">Заочна форма (ЗФН)</button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" class="search-input" placeholder="Пошук курсу або спеціальності...">
+          <button type="button" id="searchClear" class="search-clear" title="Очистити">✕</button>
+        </div>
+      </div>
+
+      <section id="tab-schedule" class="tab-panel active">
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">ФБCCФР, Е, ОО, М, ПОЕ</h2>
+            </div>
+            <ul class="item-list">
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/1%D0%BA%D1%83%D1%80%D1%81-%D0%B5%D0%BA%D0%BE%D0%BD-14-%D1%82%D0%B8%D0%B6%D0%B4%D0%B5%D0%BD%D1%8C.pdf" target="_blank" rel="noopener">1 курс ОС Бакалавр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/2-%D0%BA%D1%83%D1%80%D1%81-%D0%95%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D1%96%D1%81%D1%82%D0%B8-%D0%91%D0%B0%D0%BA14-%D1%82.pdf" target="_blank" rel="noopener">2 курс ОС Бакалавр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/3-%D0%BA%D1%83%D1%80%D1%81-%D0%95%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D1%96%D1%81%D1%82%D0%B8-%D0%B1%D0%B0%D0%BA14%D1%82.pdf" target="_blank" rel="noopener">3 курс ОС Бакалавр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/4-%D0%BA%D1%83%D1%80%D1%81-%D0%B5%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D1%96%D1%81%D1%82%D0%B8%D0%B1%D0%B0%D0%BA-14%D1%82.pdf" target="_blank" rel="noopener">4 курс ОС Бакалавр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/1-%D0%BA.-%D0%95%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D1%96%D1%81%D1%82%D0%B8-%D0%9C%D0%B0%D0%B3-14%D1%82%D0%B8%D0%B6.pdf" target="_blank" rel="noopener">1 курс ОС Магістр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row pending">
+                <span>2 курс ОС Магістр</span>
+                <span class="status-pill status-wait">Очікується</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">СОПН, ПО(Т), КТ, ПМ</h2>
+            </div>
+            <ul class="item-list">
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/1%D0%BA%D1%83%D1%80%D1%81-%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8-%D0%B1%D0%B0%D0%BA-14%D1%82.pdf" target="_blank" rel="noopener">1 курс ОС Бакалавр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/2%D0%BA%D1%83%D1%80%D1%81-%D0%A2%D0%B5%D1%85-%D0%9114%D1%82.pdf" target="_blank" rel="noopener">2 курс ОС Бакалавр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/3%D0%BA%D1%83%D1%80%D1%81-%D0%A2%D0%B5%D1%85-%D0%91-14-%D1%82%D0%B8%D0%B6.pdf" target="_blank" rel="noopener">3 курс ОС Бакалавр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/4%D0%BA%D1%83%D1%80%D1%81-%D0%A2%D0%B5%D1%85%D0%BD-%D0%9F%D0%9C-42-14-%D1%82%D0%B8%D0%B6%D0%B4.pdf" target="_blank" rel="noopener">4 курс ОС Бакалавр (ПМ-42)</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/4%D0%BA%D1%83%D1%80%D1%81-%D0%A2%D0%B5%D1%85-%D0%91-14-%D1%82%D0%B8%D0%B6%D0%B4.pdf" target="_blank" rel="noopener">4 курс ОС Бакалавр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/11/1%D0%BA%D1%83%D1%80%D1%81-%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8-%D0%BC%D0%B0%D0%B314.pdf" target="_blank" rel="noopener">1 курс ОС Магістр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row pending">
+                <span>2 курс ОС Магістр</span>
+                <span class="status-pill status-wait">Очікується</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="tab-session" class="tab-panel">
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-header">
+              <span class="card-badge">ДЕННА ФОРМА НАВЧАННЯ</span>
+              <h2 class="card-title">Екзамени</h2>
+            </div>
+            <ul class="item-list">
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/12/%D0%95%D0%9A%D0%97%D0%90%D0%9C%D0%95%D0%9D%D0%98-%D0%95%D0%9A%D0%9E%D0%9D%D0%9E%D0%9C%D0%86%D0%A1%D0%A2%D0%98-1-%D0%9A%D0%A3%D0%A0%D0%A1.pdf" target="_blank" rel="noopener">1 курс ОС Бакалавр (ФБССФР, Е, М, ОО)</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/12/%D0%95%D0%9A%D0%97%D0%90%D0%9C%D0%95%D0%9D%D0%98-%D0%A2%D0%95%D0%A5%D0%9D%D0%9E%D0%9B%D0%9E%D0%93%D0%98-1-%D0%9A%D0%A3%D0%A0%D0%A1.pdf" target="_blank" rel="noopener">1 курс ОС Бакалавр (ПМ, СО(ПН), КТШВ, ПО(ТВЛП))</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/12/2-%D0%BA%D1%83%D1%80%D1%81-%D0%95%D0%9A3%D0%90%D0%9C%D0%95%D0%9D%D0%98-%D0%95%D0%9A%D0%9E%D0%9D%D0%9E%D0%9C%D0%86%D0%A1%D0%A2%D0%98.pdf" target="_blank" rel="noopener">2 курс ОС Бакалавр (ФБССФР, Е, М, ОО)</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/12/%D0%95%D0%9A%D0%97%D0%90%D0%9C%D0%95%D0%9D%D0%98-%D0%A2%D0%95%D0%A5%D0%9D%D0%9E%D0%9B%D0%9E%D0%93%D0%98-2-%D0%9A%D0%A3%D0%A0%D0%A1.pdf" target="_blank" rel="noopener">2 курс ОС Бакалавр (ПМ, СО(ПН), КТШВ, ПО(ТВЛП))</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/12/%D0%95%D0%9A%D0%97%D0%90%D0%9C%D0%95%D0%9D%D0%98-%D0%95%D0%9A%D0%9E%D0%9D%D0%9E%D0%9C%D0%86%D0%A1%D0%A2%D0%98-3-%D0%9A%D0%A3%D0%A0%D0%A1.pdf" target="_blank" rel="noopener">3 курс ОС Бакалавр (ФБССФР, Е, М, ОО)</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/12/%D0%95%D0%9A%D0%97%D0%90%D0%9C%D0%95%D0%9D%D0%98-%D0%A2%D0%95%D0%A5%D0%9D%D0%9E%D0%9B%D0%9E%D0%93%D0%98-3-%D0%9A%D0%A3%D0%A0%D0%A1.pdf" target="_blank" rel="noopener">3 курс ОС Бакалавр (ПМ, СО(ПН), КТШВ, ПО(ТВЛП))</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/12/%D0%95%D0%9A%D0%97%D0%90%D0%9C%D0%95%D0%9D%D0%98-%D0%95%D0%9A%D0%9E%D0%9D%D0%9E%D0%9C%D0%86%D0%A1%D0%A2%D0%98-4-%D0%9A%D0%A3%D0%A0%D0%A1.pdf" target="_blank" rel="noopener">4 курс ОС Бакалавр (ФБССФР, Е, М, ОО)</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/12/%D0%95%D0%9A%D0%97%D0%90%D0%9C%D0%95%D0%9D%D0%98-%D0%A2%D0%95%D0%A5%D0%9D%D0%9E%D0%9B%D0%9E%D0%93%D0%98-4-%D0%9A%D0%A3%D0%A0%D0%A1.pdf" target="_blank" rel="noopener">4 курс ОС Бакалавр (ПМ, СО(ПН), КТШВ, ПО(ТВЛП))</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/12/%D0%95%D0%9A%D0%97%D0%90%D0%9C%D0%95%D0%9D%D0%98-%D0%9C%D0%90%D0%93%D0%86%D0%A1%D0%A2%D0%A0%D0%98-1-%D0%9A%D0%A3%D0%A0%D0%A1.pdf" target="_blank" rel="noopener">1 курс ОС Магістр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/10/%D0%A0%D0%BE%D0%B7%D0%BA%D0%BB%D0%B0%D0%B4-%D0%B5%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D1%96%D0%B2-%D0%BC%D0%B0%D0%B3%D1%96%D1%81%D1%82%D1%80%D1%96%D0%B2-2-%D0%BA%D1%83%D1%80%D1%81.pdf" target="_blank" rel="noopener">2 курс ОС Магістр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-badge">ДЕННА ФОРМА НАВЧАННЯ</span>
+              <h2 class="card-title">Заліки</h2>
+            </div>
+            <ul class="item-list">
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/10/2-%D0%BA%D1%83%D1%80%D1%81-%D0%BC%D0%B0%D0%B3%D1%96%D1%81%D1%82%D1%80%D0%B8-%D0%B7%D0%B0%D0%BB%D1%96%D0%BA%D0%B8.pdf" target="_blank" rel="noopener">2 курс ОС Магістр (Е, ОО, КТШВ)</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row pending"><span>1 курс ОС Бакалавр (ФБССФР, Е, М, ОО, ПОЕ)</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>1 курс ОС Бакалавр (ПМ, СО(ПН), КТШВ, ПО(ТВЛП))</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>2 курс ОС Бакалавр (ФБССФР, Е, М, ОО, ПОЕ)</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>2 курс ОС Бакалавр (ПМ, СО(ПН), КТШВ, ПО(ТВЛП))</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>3 курс ОС Бакалавр (ФБССФР, Е, М, ОО, ПОЕ)</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>3 курс ОС Бакалавр (ПМ, СО(ПН), КТШВ, ПО(ТВЛП))</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>3 курс ОС Бакалавр (ПМ32)</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>4 курс ОС Бакалавр (ФБССФР, Е, М, ОО, ПОЕ)</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>4 курс ОС Бакалавр (ПМ, СО(ПН), КТШВ, ПО(ТВЛП))</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>1 курс ОС Магістр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>1 курс ОС Магістр (Е, М, ОО)</span><span class="status-pill status-wait">Очікується</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="tab-intro" class="tab-panel">
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-header">
+              <span class="card-badge">РОЗКЛАД НАСТАНОВЧИХ ЗАНЯТЬ</span>
+              <h2 class="card-title">ФБCCФР, Е, ОО, ПОЕ, М</h2>
+            </div>
+            <ul class="item-list">
+              <li class="item-row pending"><span>1 курс ОС Бакалавр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>2 курс ОС Бакалавр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>3 курс ОС Бакалавр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>4 курс ОС Бакалавр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>1 курс ОС Магістр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>2 курс ОС Магістр</span><span class="status-pill status-wait">Очікується</span></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-badge">РОЗКЛАД НАСТАНОВЧИХ ЗАНЯТЬ</span>
+              <h2 class="card-title">СОПН, ПО(Т), КТ, ПМ</h2>
+            </div>
+            <ul class="item-list">
+              <li class="item-row pending"><span>1 курс ОС Бакалавр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>2 курс ОС Бакалавр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>3 курс ОС Бакалавр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>4 курс ПМ-42</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>4 курс ОС Бакалавр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>1 курс ОС Магістр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>2 курс ОС Магістр</span><span class="status-pill status-wait">Очікується</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="tab-attestation" class="tab-panel">
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-header">
+              <span class="card-badge">4-Й КУРС</span>
+              <h2 class="card-title">Графік консультацій та проведення атестації</h2>
+            </div>
+            <ul class="item-list">
+              <li class="item-row pending"><span>ФБСС</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>Економіка</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span><strong>ПОЕ</strong> — Розклад роботи Екзаменаційної комісії / Розклад консультацій</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span><strong>ОО</strong> — Розклад роботи Екзаменаційної комісії / Розклад консультацій</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span><strong>М</strong> — Розклад роботи Екзаменаційної комісії / Розклад консультацій</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>ПО(ТВЛП), ПМ, КТШВ, СО(ПН)</span><span class="status-pill status-wait">Очікується</span></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-badge">ДЕННА ФОРМА НАВЧАННЯ</span>
+              <h2 class="card-title">Ліквідація академзаборгованості</h2>
+            </div>
+            <ul class="item-list">
+              <li class="item-row pending"><span>1 курс ОС Бакалавр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>2 курс ОС Бакалавр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>3 курс ОС Бакалавр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>1 курс ОС Магістр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>2 курс ОС Магістр</span><span class="status-pill status-wait">Очікується</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="tab-extramural" class="tab-panel">
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-header">
+              <span class="card-badge">2026–2027 НАВЧАЛЬНИЙ РІК</span>
+              <h2 class="card-title">Графіки та настановчі заняття (ЗФН)</h2>
+            </div>
+            <ul class="item-list">
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/09/%D0%9E_1_rotated_merged.pdf" target="_blank" rel="noopener">Графіки навчального процесу ЗФН</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/10/%D0%B7%D1%84%D0%BD-1%D0%BA%D1%83%D1%80%D1%81-%D0%9D%D0%B0%D1%87%D0%B8%D1%82%D0%BA%D0%B0-26-27-%D0%B7%D0%B0%D0%BC%D1%96%D0%BD%D0%B0.pdf" target="_blank" rel="noopener">Розклад настановчих занять для студентів 1 курсу ОС “Бакалавр” І семестр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/09/2-%D0%BA%D1%83%D1%80%D1%81.pdf" target="_blank" rel="noopener">Розклад настановчих занять для студентів 2 курсу ОС “Бакалавр” І семестр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/09/%D0%97%D1%84%D0%BD-3-%D0%BA%D1%83%D1%80%D1%81-1.pdf" target="_blank" rel="noopener">Розклад настановчих занять для студентів 3 курсу ОС “Бакалавр” І семестр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/09/4%D0%BA%D1%83%D1%80%D1%81.pdf" target="_blank" rel="noopener">Розклад настановчих занять для студентів 4 курсу ОС «Бакалавр» І семестр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+              <li class="item-row has-link">
+                <a class="item-link" href="http://economics.msu.edu.ua/wp-content/uploads/2026/09/5%D0%BA%D1%83%D1%80%D1%81.pdf" target="_blank" rel="noopener">Розклад настановчих занять для студентів 5 курсу ОС “Бакалавр” І семестр</a>
+                <span class="status-pill status-pdf">PDF</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <span class="card-badge">ЗАОЧНА ФОРМА НАВЧАННЯ</span>
+              <h2 class="card-title">Сесія та академзаборгованість</h2>
+            </div>
+            <ul class="item-list">
+              <li class="item-row pending"><span>Розклад заліково-екзаменаційної сесії 1 курс, І семестр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>Розклад заліково-екзаменаційної сесії 2 курс, I семестр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>Розклад заліково-екзаменаційної сесії 3 курс, I семестр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>Розклад заліково-екзаменаційної сесії 4 курс, I семестр</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>Ліквідація академзаборгованості (заочна форма навчання)</span><span class="status-pill status-wait">Очікується</span></li>
+              <li class="item-row pending"><span>Графік ліквідації академзаборгованості ІІ семестр 2025/2026</span><span class="status-pill status-wait">Очікується</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <div id="emptySearch" class="empty-search">
+        За вашим запитом нічого не знайдено. Спробуйте змінити запит або очистити пошук.
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    © Факультет економіки, управління та інженерії • Мукачівський державний університет, 2026
+  </footer>
+
+  <div id="linkPopover" role="dialog" aria-label="Керування посиланням">
+    <span class="lp-url" id="lpUrlText">Без посилання</span>
+    <button type="button" id="lpSetUrl">🔗 Посилання (URL)</button>
+    <button type="button" id="lpSetPdf">📄 PDF</button>
+    <button type="button" id="lpRemoveUrl" hidden>✕ Прибрати</button>
+  </div>
+
+  <aside id="editorToolbar" aria-label="Панель редагування">
+    <div class="editor-toolbar-inner">
+      <strong>Керування сторінкою</strong>
+      <span id="editorState">Перегляд</span>
+      <button type="button" id="editToggle">Увімкнути редагування</button>
+      <button type="button" id="savePage" disabled>Зберегти на сайт</button>
+      <button type="button" id="downloadPage">Завантажити HTML</button>
+      <button type="button" id="restorePage">Оновити з сайту</button>
+      <button type="button" id="editorLogout">Вийти</button>
+    </div>
+    <div id="editorHelp">Увімкніть редагування, щоб змінювати будь-які написи, вкладки та прикріплювати посилання.</div>
+  </aside>
+
+  <script id="pageLogic">
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      const emptySearch = document.getElementById("emptySearch");
+
+      function activateTab(tabId) {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const isTarget = btn.getAttribute("data-tab") === tabId;
+          btn.classList.toggle("active", isTarget);
+          btn.setAttribute("aria-selected", isTarget ? "true" : "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === tabId);
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (document.body.classList.contains("editor-active")) return;
+        const tabBtn = e.target.closest(".tab-btn");
+        if (!tabBtn) return;
+
+        const customHref = tabBtn.getAttribute("data-href");
+        if (customHref) {
+          window.open(customHref, "_blank", "noopener");
+          return;
+        }
+
+        if (searchInput && searchInput.value.trim() !== "") {
+          searchInput.value = "";
+          filterItems("");
+        }
+        activateTab(tabBtn.getAttribute("data-tab"));
+      });
+
+      function filterItems(query) {
+        const q = query.trim().toLowerCase();
+        if (searchClear) searchClear.style.display = q ? "block" : "none";
+        const tabPanels = document.querySelectorAll(".tab-panel");
+
+        if (!q) {
+          tabPanels.forEach((panel) => {
+            panel.style.display = "";
+            panel.querySelectorAll(".card").forEach((card) => (card.style.display = ""));
+            panel.querySelectorAll(".item-row").forEach((row) => (row.style.display = ""));
+          });
+          if (emptySearch) emptySearch.style.display = "none";
+          return;
+        }
+
+        let totalVisible = 0;
+
+        tabPanels.forEach((panel) => {
+          let panelVisible = 0;
+          panel.querySelectorAll(".card").forEach((card) => {
+            const titleEl = card.querySelector(".card-title");
+            const badgeEl = card.querySelector(".card-badge");
+            const cardTitle = titleEl ? titleEl.textContent.toLowerCase() : "";
+            const cardBadge = badgeEl ? badgeEl.textContent.toLowerCase() : "";
+            const cardMatches = cardTitle.includes(q) || cardBadge.includes(q);
+            let cardVisibleRows = 0;
+
+            card.querySelectorAll(".item-row").forEach((row) => {
+              const rowText = row.textContent.toLowerCase();
+              const showRow = cardMatches || rowText.includes(q);
+              row.style.display = showRow ? "flex" : "none";
+              if (showRow) cardVisibleRows++;
+            });
+
+            card.style.display = cardVisibleRows > 0 ? "" : "none";
+            panelVisible += cardVisibleRows;
+          });
+
+          panel.style.display = panelVisible > 0 ? "block" : "none";
+          totalVisible += panelVisible;
+        });
+
+        if (emptySearch) emptySearch.style.display = totalVisible === 0 ? "block" : "none";
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => filterItems(e.target.value));
+      }
+      if (searchClear) {
+        searchClear.addEventListener("click", () => {
+          searchInput.value = "";
+          filterItems("");
+          searchInput.focus();
+        });
+      }
+    })();
+  </script>
+
+  <script id="editorScript">
+    (function () {
+      const TOKEN_KEY = 'msu_github_token';
+      const CONFIG_KEY = 'msu_github_config';
+
+      const toolbar = document.getElementById('editorToolbar');
+      const loginButton = document.getElementById('editorLoginButton');
+      const logoutButton = document.getElementById('editorLogout');
+      const popover = document.getElementById('linkPopover');
+      const lpUrlText = document.getElementById('lpUrlText');
+      const lpSetUrl = document.getElementById('lpSetUrl');
+      const lpSetPdf = document.getElementById('lpSetPdf');
+      const lpRemoveUrl = document.getElementById('lpRemoveUrl');
+
+      const toggle = document.getElementById('editToggle');
+      const save = document.getElementById('savePage');
+      const download = document.getElementById('downloadPage');
+      const restore = document.getElementById('restorePage');
+      const state = document.getElementById('editorState');
+      const help = document.getElementById('editorHelp');
+
+      if (lpSetPdf) lpSetPdf.style.display = 'none';
+
+      let editing = false;
+      let dirty = false;
+      let selectedTarget = null;
+      let currentSha = null;
+
+      const EDITABLE_SELECTORS = [
+        '.univ-badge', '.hero h1', '.hero-sub', '.hero-contacts a',
+        '.quick-title', '.quick-btn span:last-child', '.notice-pill',
+        '.tab-btn', '.card-badge', '.card-title',
+        '.item-row > a.item-link', '.item-row > span:first-child', '.status-pill',
+        '.empty-search', '.footer'
+      ].join(', ');
+
+      function getSavedConfig() {
+        const saved = localStorage.getItem(CONFIG_KEY);
+        if (saved) return JSON.parse(saved);
+        const owner = prompt('Введіть ваш нік на GitHub (owner):');
+        const repo = prompt('Введіть назву репозиторію (наприклад, rozklad-msu):');
+        if (!owner || !repo) return null;
+        const config = { owner: owner.trim(), repo: repo.trim() };
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+        return config;
+      }
+
+      function setDirty() {
+        dirty = true;
+        save.disabled = false;
+        state.textContent = 'Є незбережені зміни';
+      }
+
+      function hidePopover() {
+        popover.style.display = 'none';
+        if (selectedTarget) {
+          selectedTarget.removeAttribute('data-editor-selected');
+          selectedTarget = null;
+        }
+      }
+
+      function resolveLinkHost(el) {
+        if (!el) return null;
+        if (el.closest('.tab-btn')) return el.closest('.tab-btn');
+        if (el.closest('.quick-btn')) return el.closest('.quick-btn');
+        if (el.closest('.notice-pill')) return el.closest('.notice-pill');
+        if (el.closest('.hero-contacts a')) return el.closest('.hero-contacts a');
+        if (el.closest('.item-row')) {
+          const row = el.closest('.item-row');
+          return row.querySelector('a.item-link') || row.querySelector('span:first-child') || row;
+        }
+        return el;
+      }
+
+      function getCurrentHref(host) {
+        if (!host) return '';
+        if (host.tagName === 'A') return host.getAttribute('href') || '';
+        return host.getAttribute('data-href') || '';
+      }
+
+      function showPopoverFor(el) {
+        const host = resolveLinkHost(el);
+        if (!host) return;
+        if (selectedTarget && selectedTarget !== host) {
+          selectedTarget.removeAttribute('data-editor-selected');
+        }
+        selectedTarget = host;
+        host.setAttribute('data-editor-selected', 'true');
+
+        const href = getCurrentHref(host);
+        lpUrlText.textContent = href || 'Без посилання';
+        lpRemoveUrl.hidden = !href;
+
+        popover.style.display = 'flex';
+        const rect = host.getBoundingClientRect();
+        const popRect = popover.getBoundingClientRect();
+        let top = rect.top - popRect.height - 8;
+        if (top < 8) top = rect.bottom + 8;
+        let left = Math.max(8, Math.min(rect.left, window.innerWidth - popRect.width - 8));
+        popover.style.top = top + 'px';
+        popover.style.left = left + 'px';
+      }
+
+      function applyLinkToHost(host, url) {
+        if (!host) return;
+        if (host.classList.contains('tab-btn')) {
+          host.setAttribute('data-href', url);
+          host.setAttribute('data-has-custom-link', 'true');
+          return;
+        }
+        const row = host.closest('.item-row');
+        if (row) {
+          row.classList.remove('pending');
+          row.classList.add('has-link');
+          const pill = row.querySelector('.status-pill');
+          if (pill && pill.classList.contains('status-wait')) {
+            pill.classList.remove('status-wait');
+            pill.classList.add('status-pdf');
+            pill.textContent = url.toLowerCase().endsWith('.pdf') ? 'PDF' : 'ЛІНК';
+          }
+          if (host.tagName === 'A') {
+            host.setAttribute('href', url);
+            host.setAttribute('target', '_blank');
+            host.setAttribute('rel', 'noopener');
+          } else {
+            const a = document.createElement('a');
+            a.className = 'item-link';
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.innerHTML = host.innerHTML;
+            if (editing) {
+              a.contentEditable = 'true';
+              a.setAttribute('data-editable', 'true');
+            }
+            host.replaceWith(a);
+            selectedTarget = a;
+          }
+          return;
+        }
+        if (host.tagName === 'A') {
+          host.setAttribute('href', url);
+          if (!url.startsWith('tel:') && !url.startsWith('mailto:')) {
+            host.setAttribute('target', '_blank');
+            host.setAttribute('rel', 'noopener');
+          }
+          return;
+        }
+        if (host.classList.contains('notice-pill')) {
+          const a = document.createElement('a');
+          a.className = host.className;
+          a.href = url;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.innerHTML = host.innerHTML;
+          if (editing) {
+            a.contentEditable = 'true';
+            a.setAttribute('data-editable', 'true');
+          }
+          host.replaceWith(a);
+          selectedTarget = a;
+          return;
+        }
+        let innerA = host.querySelector('a.custom-inline-link');
+        if (!innerA) {
+          innerA = document.createElement('a');
+          innerA.className = 'custom-inline-link';
+          innerA.innerHTML = host.innerHTML;
+          host.innerHTML = '';
+          host.appendChild(innerA);
+        }
+        innerA.href = url;
+        innerA.target = '_blank';
+        innerA.rel = 'noopener';
+        host.setAttribute('data-has-custom-link', 'true');
+      }
+
+      function removeLinkFromHost(host) {
+        if (!host) return;
+        if (host.classList.contains('tab-btn')) {
+          host.removeAttribute('data-href');
+          host.removeAttribute('data-has-custom-link');
+          return;
+        }
+        const row = host.closest('.item-row');
+        if (row && host.tagName === 'A') {
+          row.classList.remove('has-link');
+          row.classList.add('pending');
+          const pill = row.querySelector('.status-pill');
+          if (pill) {
+            pill.classList.remove('status-pdf');
+            pill.classList.add('status-wait');
+            pill.textContent = 'Очікується';
+          }
+          const span = document.createElement('span');
+          span.innerHTML = host.innerHTML;
+          if (editing) {
+            span.contentEditable = 'true';
+            span.setAttribute('data-editable', 'true');
+          }
+          host.replaceWith(span);
+          selectedTarget = span;
+          return;
+        }
+        if (host.classList.contains('notice-pill') && host.tagName === 'A') {
+          const span = document.createElement('span');
+          span.className = host.className;
+          span.innerHTML = host.innerHTML;
+          if (editing) {
+            span.contentEditable = 'true';
+            span.setAttribute('data-editable', 'true');
+          }
+          host.replaceWith(span);
+          selectedTarget = span;
+          return;
+        }
+        if (host.tagName === 'A') {
+          host.setAttribute('href', '#');
+          return;
+        }
+        const innerA = host.querySelector('a.custom-inline-link');
+        if (innerA) {
+          host.innerHTML = innerA.innerHTML;
+          host.removeAttribute('data-has-custom-link');
+        }
+      }
+
+      function enableEditing(on) {
+        editing = on;
+        document.body.classList.toggle('editor-active', on);
+        hidePopover();
+        document.querySelectorAll(EDITABLE_SELECTORS).forEach(node => {
+          if (toolbar.contains(node) || popover.contains(node)) return;
+          if (on) {
+            node.contentEditable = 'true';
+            node.setAttribute('data-editable', 'true');
+          } else {
+            node.removeAttribute('contenteditable');
+            node.removeAttribute('data-editable');
+          }
+        });
+        toggle.textContent = on ? 'Завершити редагування' : 'Увімкнути редагування';
+        state.textContent = on ? 'Режим редагування' : (dirty ? 'Є незбережені зміни' : 'Перегляд');
+        save.disabled = !dirty;
+      }
+
+      function toBase64(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+      function fromBase64(b64) {
+        return decodeURIComponent(escape(atob(b64.replace(/\s/g, ''))));
+      }
+
+      function buildCleanHTML() {
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelector('title').textContent = 'Розклад занять — Факультет економіки, управління та інженерії (МДУ)';
+        clone.querySelector('body').classList.remove('editor-active');
+        clone.querySelector('#editorToolbar')?.remove();
+        clone.querySelector('#linkPopover')?.remove();
+        clone.querySelector('#editorLoginButton')?.remove();
+        clone.querySelector('#editorStyles')?.remove();
+        clone.querySelector('#editorScript')?.remove();
+        clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+        clone.querySelectorAll('[data-editable]').forEach(el => el.removeAttribute('data-editable'));
+        clone.querySelectorAll('[data-editor-selected]').forEach(el => el.removeAttribute('data-editor-selected'));
+        clone.querySelectorAll('[data-has-custom-link]').forEach(el => el.removeAttribute('data-has-custom-link'));
+        return '<!DOCTYPE html>\n' + clone.outerHTML;
+      }
+
+      async function loadFromGitHub(token) {
+        const config = getSavedConfig();
+        if (!config) throw new Error('Не вказано нік або репозиторій.');
+        const url = `https://api.github.com/repos/${config.owner}/${config.repo}/contents/index.html?t=${Date.now()}`;
+        const res = await fetch(url, {
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error('Помилка завантаження (' + res.status + '). Перевірте токен, нік та назву репозиторію.');
+        const data = await res.json();
+        currentSha = data.sha;
+        const html = fromBase64(data.content);
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const newMain = doc.querySelector('main');
+        const newHeader = doc.querySelector('header');
+        const newFooter = doc.querySelector('footer');
+        if (newHeader && document.querySelector('header')) document.querySelector('header').innerHTML = newHeader.innerHTML;
+        if (newMain && document.querySelector('main')) document.querySelector('main').innerHTML = newMain.innerHTML;
+        if (newFooter && document.querySelector('footer')) document.querySelector('footer').innerHTML = newFooter.innerHTML;
+        dirty = false;
+        save.disabled = true;
+        state.textContent = 'Синхронізовано з сайтом';
+      }
+
+      async function saveToGitHub() {
+        let token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+        if (!token) {
+          token = prompt('Введіть ваш GitHub Personal Access Token (github_pat_...):');
+          if (!token) return;
+          token = token.trim();
+          localStorage.setItem(TOKEN_KEY, token);
+        }
+        save.disabled = true;
+        state.textContent = 'Публікація...';
+        try {
+          const config = getSavedConfig();
+          if (!currentSha) await loadFromGitHub(token);
+          const url = `https://api.github.com/repos/${config.owner}/${config.repo}/contents/index.html`;
+          const res = await fetch(url, {
+            method: 'PUT',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: 'Оновлення розкладу через admin.html',
+              content: toBase64(buildCleanHTML()),
+              sha: currentSha
+            })
+          });
+          if (!res.ok) throw new Error('Помилка збереження (' + res.status + ')');
+          const data = await res.json();
+          currentSha = data.content.sha;
+          dirty = false;
+          state.textContent = 'Опубліковано!';
+          alert('Готово! Зміни збережено на GitHub. Через 30–60 секунд вони з’являться за публічним посиланням.');
+        } catch (err) {
+          save.disabled = false;
+          state.textContent = 'Помилка';
+          alert(err.message);
+        }
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (!editing) return;
+        if (e.code === 'Space' || e.key === ' ') {
+          const btn = e.target.closest('button[data-editable="true"]');
+          if (btn) { e.preventDefault(); document.execCommand('insertText', false, ' '); setDirty(); }
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        if (editing && !toolbar.contains(e.target) && !popover.contains(e.target)) setDirty();
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!editing || toolbar.contains(e.target) || popover.contains(e.target)) return;
+        const editable = e.target.closest('[data-editable="true"]');
+        if (e.target.closest('a')) e.preventDefault();
+        if (editable) showPopoverFor(editable);
+        else hidePopover();
+      }, true);
+
+      lpSetUrl.addEventListener('click', function () {
+        if (!selectedTarget) return;
+        const current = getCurrentHref(selectedTarget);
+        const next = prompt('Вставте посилання:', current);
+        if (next === null) return;
+        const trimmed = next.trim();
+        if (trimmed) { applyLinkToHost(selectedTarget, trimmed); setDirty(); showPopoverFor(selectedTarget); }
+      });
+
+      lpRemoveUrl.addEventListener('click', function () {
+        if (!selectedTarget) return;
+        removeLinkFromHost(selectedTarget);
+        setDirty();
+        showPopoverFor(selectedTarget);
+      });
+
+      save.addEventListener('click', saveToGitHub);
+
+      download.addEventListener('click', function () {
+        const blob = new Blob([buildCleanHTML()], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'index.html'; a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      restore.addEventListener('click', async function () {
+        const token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+        if (!token) return;
+        if (!confirm('Скинути зміни та завантажити версію з сервера?')) return;
+        try { await loadFromGitHub(token); } catch (e) { alert(e.message); }
+      });
+
+      if (loginButton) loginButton.addEventListener('click', async function () {
+        let token = localStorage.getItem(TOKEN_KEY);
+        if (!token) {
+          token = prompt('Введіть ваш GitHub Personal Access Token (github_pat_...):');
+          if (!token) return;
+          token = token.trim();
+        }
+        state.textContent = 'Вхід...';
+        try {
+          await loadFromGitHub(token);
+          localStorage.setItem(TOKEN_KEY, token);
+          if (loginButton) loginButton.style.display = 'none';
+          toolbar.style.display = 'block';
+        } catch (err) {
+          localStorage.removeItem(TOKEN_KEY);
+          localStorage.removeItem(CONFIG_KEY);
+          alert(err.message);
+        }
+      });
+
+      logoutButton.addEventListener('click', function () {
+        if (dirty && !confirm('Є незбережені зміни. Вийти?')) return;
+        enableEditing(false);
+        localStorage.removeItem(TOKEN_KEY);
+        toolbar.style.display = 'none';
+        if (loginButton) loginButton.style.display = 'block';
+      });
+
+      toggle.addEventListener('click', () => enableEditing(!editing));
+
+      window.addEventListener('scroll', () => {
+        if (editing && selectedTarget) showPopoverFor(selectedTarget);
+      }, { passive: true });
+
+      enableEditing(false);
+      toolbar.style.display = 'block';
+    })();
+  </script>
+</body>
+</html>
