@@ -1329,10 +1329,21 @@
       });
 
       restore.addEventListener('click', async function () {
-        const token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
-        if (!token) return;
+        let token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+        if (!token) {
+          token = prompt('Введіть ваш GitHub Personal Access Token (github_pat_...):');
+          if (!token) return;
+          token = token.trim();
+          localStorage.setItem(TOKEN_KEY, token);
+        }
         if (!confirm('Скинути зміни та завантажити версію з сервера?')) return;
-        try { await loadFromGitHub(token); } catch (e) { alert(e.message); }
+        state.textContent = 'Завантаження...';
+        try {
+          await loadFromGitHub(token);
+        } catch (e) {
+          state.textContent = 'Помилка';
+          alert(e.message);
+        }
       });
 
       if (loginButton) loginButton.addEventListener('click', async function () {
@@ -1369,8 +1380,33 @@
         if (editing && selectedTarget) showPopoverFor(selectedTarget);
       }, { passive: true });
 
+
+      async function syncFromPublicIndex() {
+        try {
+          const res = await fetch('index.html?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) return;
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const newHeader = doc.querySelector('header');
+          const newMain = doc.querySelector('main');
+          const newFooter = doc.querySelector('footer');
+          if (newHeader && document.querySelector('header')) document.querySelector('header').innerHTML = newHeader.innerHTML;
+          if (newMain && document.querySelector('main')) document.querySelector('main').innerHTML = newMain.innerHTML;
+          if (newFooter && document.querySelector('footer')) document.querySelector('footer').innerHTML = newFooter.innerHTML;
+          state.textContent = 'Актуально (синхронізовано з index.html)';
+        } catch (e) {
+          console.warn('Auto-sync skipped:', e);
+        }
+      }
+
       enableEditing(false);
       toolbar.style.display = 'block';
+      const savedToken = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+      if (savedToken) {
+        loadFromGitHub(savedToken).catch(() => syncFromPublicIndex());
+      } else {
+        syncFromPublicIndex();
+      }
     })();
   </script>
 </body>
