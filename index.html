@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
-<head>
+<html lang="uk"><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/content/location/location.js" id="eppiocemhmnlbhjplcgkofciiegomcon"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/extend-native-history-api.js"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js"></script><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Розклад занять — Факультет економіки, управління та інженерії (МДУ)</title>
@@ -31,7 +30,6 @@
       line-height: 1.5;
     }
 
-    /* Шапка страницы */
     .hero {
       background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
       color: #ffffff;
@@ -96,12 +94,10 @@
       text-decoration: underline;
     }
 
-    /* Основной контент */
     .main {
       padding: 24px 20px 48px;
     }
 
-    /* Панель быстрых документов */
     .quick-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -184,7 +180,6 @@
       background: #fef3c7;
     }
 
-    /* Панель управления: вкладки + поиск */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -264,7 +259,6 @@
       display: none;
     }
 
-    /* Вкладки контента */
     .tab-panel {
       display: none;
     }
@@ -397,7 +391,6 @@
       background: var(--surface);
     }
 
-    /* Аккуратный вид пользовательских ссылок внутри заголовков/текстов */
     a.custom-inline-link {
       color: inherit;
       text-decoration: underline;
@@ -422,8 +415,15 @@
       }
     }
   </style>
-</head>
-<body>
+
+  
+<style id="uw-video-styles">
+      video.uw-v-deno8ue {
+        transform-origin: center center !important;
+        transform: var(--uw-transform) !important;
+      }
+    </style><script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="ba1e2799-c1be-4dda-95e4-09932e8920dd" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script><script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="ba1e2799-c1be-4dda-95e4-09932e8920dd" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/101.js"></script></head>
+<body __processed_5c8c8c93-f8fa-4cc8-96c8-4bfe1d55ea7b__="true" bis_register="W3sibWFzdGVyIjpmYWxzZSwiZXh0ZW5zaW9uSWQiOiJlcHBpb2NlbWhtbmxiaGpwbGNna29mY2lpZWdvbWNvbiIsImFkYmxvY2tlclN0YXR1cyI6eyJESVNQTEFZIjoiZW5hYmxlZCIsIkZBQ0VCT09LIjoiZW5hYmxlZCIsIlRXSVRURVIiOiJlbmFibGVkIiwiUkVERElUIjoiZW5hYmxlZCIsIlBJTlRFUkVTVCI6ImVuYWJsZWQiLCJJTlNUQUdSQU0iOiJlbmFibGVkIiwiVElLVE9LIjoiZW5hYmxlZCIsIkxJTktFRElOIjoiZW5hYmxlZCIsIkNPTkZJRyI6ImRpc2FibGVkIn0sInZlcnNpb24iOiIyLjMuMCIsInNjb3JlIjoyMDMwMDB9LHsibWFzdGVyIjp0cnVlLCJleHRlbnNpb25JZCI6ImFsbWFsZ2JwbWNmcGRhb3BpbWJkY2hkbGltaW5vaWduIiwiYWRibG9ja2VyU3RhdHVzIjp7IkRJU1BMQVkiOiJlbmFibGVkIiwiRkFDRUJPT0siOiJlbmFibGVkIiwiVFdJVFRFUiI6ImVuYWJsZWQiLCJSRURESVQiOiJlbmFibGVkIiwiUElOVEVSRVNUIjoiZW5hYmxlZCIsIklOU1RBR1JBTSI6ImVuYWJsZWQiLCJUSUtUT0siOiJlbmFibGVkIiwiTElOS0VESU4iOiJlbmFibGVkIiwiQ09ORklHIjoiZGlzYWJsZWQifSwidmVyc2lvbiI6IjIuNC4xIiwic2NvcmUiOjIwNDAxMH1d" class="">
 
   <header class="hero">
     <div class="container">
@@ -774,6 +774,10 @@
     © Факультет економіки, управління та інженерії • Мукачівський державний університет, 2026
   </footer>
 
+  
+
+  
+
   <script id="pageLogic">
     (function () {
       const searchInput = document.getElementById("searchInput");
@@ -792,6 +796,7 @@
       }
 
       document.addEventListener("click", (e) => {
+        if (document.body.classList.contains("editor-active")) return;
         const tabBtn = e.target.closest(".tab-btn");
         if (!tabBtn) return;
 
@@ -865,5 +870,8 @@
       }
     })();
   </script>
-</body>
-</html>
+
+  
+
+
+</body></html>
